@@ -1,0 +1,49 @@
+% One-page, single-column, ATS-friendly resume. Compile with xelatex (or tectonic).
+% Copy to resumes/base/<RoleFamily>.tex, fill in verified facts only, then tailor copies in resumes/slots/.
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{enumitem,titlesec,xcolor}
+\usepackage[hidelinks,pdftitle={Firstname Lastname - Company - Role}]{hyperref}
+\usepackage{fontspec}
+\renewcommand{\familydefault}{\sfdefault} % Latin Modern Sans; swap with \setmainfont{<Any Installed Font>}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\newcommand{\entry}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\par}
+\newcommand{\project}[2]{\textbf{#1}\hfill #2\par}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Firstname Lastname}\\[2pt]
+  City, ST \;|\; email@example.com \;|\; (000) 000-0000 \;|\;
+  \href{https://linkedin.com/in/yourhandle}{linkedin.com/in/yourhandle} \;|\;
+  \href{https://github.com/yourhandle}{github.com/yourhandle}
+\end{center}
+
+\section{Education}
+\entry{University Name}{City, ST}{M.S. in Field}{Aug 2025 -- Dec 2027}
+Relevant coursework: Course A, Course B, Course C
+\vspace{3pt}
+\entry{University Name}{City, ST}{B.S. in Field, GPA x.x}{Aug 2019 -- May 2023}
+
+\section{Experience}
+\entry{Company}{City, ST}{Job Title}{Mon YYYY -- Mon YYYY}
+\begin{itemize}
+  \item Strongest verified result first: what you built, for whom, and the measured effect (with a number you can source).
+  \item Second most relevant bullet for this role family; at most two lines.
+  \item Tools named only if you really used them.
+\end{itemize}
+
+\section{Projects}
+\project{Project Name \;|\; \href{https://example.com}{Live App}}{Python, PyTorch, FastAPI}
+\begin{itemize}
+  \item What it does and the honest, measured finding (note "in progress" if it is).
+\end{itemize}
+
+\section{Skills}
+\textbf{Languages:} Python, SQL, Go \quad
+\textbf{Frameworks:} PyTorch, FastAPI, React \quad
+\textbf{Data/Cloud:} PostgreSQL, Spark, AWS, Docker
+\end{document}

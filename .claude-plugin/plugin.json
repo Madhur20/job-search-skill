@@ -1,0 +1,8 @@
+{
+  "name": "job-search",
+  "version": "1.0.0",
+  "description": "Job and internship search copilot: verified context workspace, lead sourcing from public ATS APIs, vetting and ranking, one-page resume tailoring, application answers, browser form filling up to Submit, tracking, referrals and interview prep.",
+  "author": { "name": "Madhur Jajoo", "url": "https://github.com/Madhur20" },
+  "license": "MIT",
+  "keywords": ["job-search", "resume", "internship", "applications", "career"]
+}

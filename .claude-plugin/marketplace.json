@@ -1,0 +1,12 @@
+{
+  "name": "job-search-skill",
+  "owner": { "name": "Madhur Jajoo", "url": "https://github.com/Madhur20" },
+  "plugins": [
+    {
+      "name": "job-search",
+      "source": "./",
+      "description": "Job and internship search copilot for Claude: find, vet, tailor, apply, track.",
+      "version": "1.0.0"
+    }
+  ]
+}
