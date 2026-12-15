@@ -85,4 +85,4 @@ Pick the stage(s) the request needs and read the matching reference before actin
 - `tracker.py` - create the lead workbook, add leads with dedupe (URL, req ID, company+title), list ready leads newest-first, set status, stats per company.
 - `build_resume.sh` - compile a resume slot with XeLaTeX/tectonic and check it is exactly one page with no overfull lines.
 
-Run scripts with `python3`/`bash` using their full path inside this skill folder.
+Run scripts with `python3`/`bash` using their full path inside this skill folder (the base directory shown when the skill loads). Installed as a plugin, that is `${CLAUDE_PLUGIN_ROOT}/skills/job-search`, under `~/.claude/plugins/cache/job-search-skill/job-search/<version>/`; copied by hand, it is `~/.claude/skills/job-search`. In the reference files, `<skill>` means this folder.

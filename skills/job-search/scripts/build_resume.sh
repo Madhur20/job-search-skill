@@ -37,8 +37,8 @@ else
 fi
 STATUS=$?
 LOG="$BUILD/slot${N}.log"
-PAGES="$(tr -d '\n' < "$LOG" 2>/dev/null | grep -o -E '\([0-9]+ pages?' | tail -1 | tr -d '(')"
-OVER="$(grep -c '^Overfull' "$LOG" 2>/dev/null || echo 0)"
+PAGES="$(tr -d '\n' < "$LOG" 2>/dev/null | grep -o -E '\([0-9]+ pages?' | tail -1 | grep -o -E '[0-9]+')"
+OVER="$(grep -c '^Overfull' "$LOG" 2>/dev/null)"; OVER="${OVER:-0}"
 echo "slot=$N exit=$STATUS pages=${PAGES:-unknown} overfull=$OVER"
 grep -A1 '^Overfull' "$LOG" 2>/dev/null | cut -c1-120
 if [ "$STATUS" -eq 0 ] && [ -f "$BUILD/slot${N}.pdf" ]; then

@@ -20,7 +20,7 @@ Goal: a steady stream of *new* postings that match `context/preferences.md`, ded
 Keep a `Companies` list (in `preferences.md` or a tracker tab): company, ATS, board slug, tier, typical pay, notes (application caps, sponsorship history). Grow it each sweep. A sweep is then just `ats_fetch.py --boards boards.csv --match "<regex>" --json new.json` plus the career-page and tracker checks.
 
 Good title regex starting points:
-- Internships: `\bintern|co-?op|summer 20\d\d` (the `\b` keeps "Internal Audit" out)
+- Internships: `\bintern(ship)?s?\b|co-?op|summer 20\d\d` (the closing `\b` keeps "Internal Audit" and "Internationalisation" out; a bare `\bintern` matches both)
 - New grad: `new grad|university grad|early career|graduate|entry level|engineer i\b`
 - Exclude obvious misses after fetching (PhD-only, hardware, sales) in vetting, not in the regex, so nothing is silently lost.
 

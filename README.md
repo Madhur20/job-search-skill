@@ -130,8 +130,8 @@ Claude reads everything, fills `context/candidate-profile.md`, lists any conflic
 S=~/.claude/skills/job-search/scripts
 
 # Pull internships from public ATS boards
-python3 $S/ats_fetch.py greenhouse stripe --match "\bintern" --json new.json
-python3 $S/ats_fetch.py --boards $S/../examples/boards.csv --match "\bintern" --json new.json
+python3 $S/ats_fetch.py greenhouse stripe --match "\bintern(ship)?s?\b" --json new.json
+python3 $S/ats_fetch.py --boards $S/../examples/boards.csv --match "\bintern(ship)?s?\b" --json new.json
 
 # Tracker
 python3 $S/tracker.py add   ~/JobSearch/leads.xlsx new.json     # dedupes on URL, req ID, company+title+location

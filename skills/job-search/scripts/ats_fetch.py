@@ -9,10 +9,10 @@ Supported boards (all are public JSON endpoints the companies publish for their 
   workday      <tenant>.wd<N>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs  (board = "tenant/wdN/site")
 
 Usage:
-  python3 ats_fetch.py greenhouse stripe --match "\\bintern"
-  python3 ats_fetch.py ashby openai --match "\\bintern|new grad" --json out.json
-  python3 ats_fetch.py workday "nvidia/wd5/NVIDIAExternalCareerSite" --match "\\bintern"
-  python3 ats_fetch.py --boards boards.csv --match "\\bintern" --json leads.json
+  python3 ats_fetch.py greenhouse stripe --match "\\bintern(ship)?s?\\b"
+  python3 ats_fetch.py ashby openai --match "\\bintern(ship)?s?\\b|new grad" --json out.json
+  python3 ats_fetch.py workday "nvidia/wd5/NVIDIAExternalCareerSite" --match "\\bintern(ship)?s?\\b"
+  python3 ats_fetch.py --boards boards.csv --match "\\bintern(ship)?s?\\b" --json leads.json
 
 boards.csv has two columns, ats,board (one company per row, header optional).
 Output: one lead per line on stdout (company | title | location | posted | url), or JSON with --json
@@ -130,7 +130,7 @@ def main():
     ap.add_argument("ats", nargs="?", choices=sorted(FETCHERS))
     ap.add_argument("board", nargs="?")
     ap.add_argument("--boards", help="CSV of ats,board rows")
-    ap.add_argument("--match", default="", help="regex on job title, e.g. '\\bintern|co-?op' (\\b so 'Internal' doesn't match)")
+    ap.add_argument("--match", default="", help="regex on job title, e.g. '\\bintern(ship)?s?\\b|co-?op' (the closing \\b keeps 'Internal' and 'International' out)")
     ap.add_argument("--search", default="intern", help="Workday search text (default: intern)")
     ap.add_argument("--json", help="write leads to this JSON file")
     a = ap.parse_args()
